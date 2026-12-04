@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "librarian-reroll-gametest",
+	"version": "1.0.0",
+	"name": "Librarian Reroll game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"dev.benzobrist.librarianreroll.gametest.PredictionTests"
+		],
+		"fabric-client-gametest": [
+			"dev.benzobrist.librarianreroll.gametest.client.RerollBotClientTest"
+		]
+	},
+	"mixins": [
+		"librarian-reroll-gametest.mixins.json"
+	]
+}

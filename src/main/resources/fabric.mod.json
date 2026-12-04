@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "librarian-reroll",
+	"version": "${version}",
+	"name": "Librarian Reroll",
+	"description": "Predicts novice Librarian trades from the world seed and rerolls a Librarian automatically until it offers an enchanted book from your target list.",
+	"authors": [
+		"zobrist"
+	],
+	"contact": {
+		"homepage": "https://github.com/zobiejrz/librarian-reroll-mod",
+		"sources": "https://github.com/zobiejrz/librarian-reroll-mod",
+		"issues": "https://github.com/zobiejrz/librarian-reroll-mod/issues"
+	},
+	"license": "Unlicense",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.benzobrist.librarianreroll.client.LibrarianRerollClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"librarian-reroll.mixins.json"
+	]
+}
