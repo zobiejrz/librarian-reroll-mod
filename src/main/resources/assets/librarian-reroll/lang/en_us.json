@@ -59,13 +59,13 @@
 
   "librarian-reroll.hud.progress": "Rerolling for %2$s: %1$s so far",
   "librarian-reroll.hud.progress_predicted": "Rerolling for %3$s: %1$s so far, %2$s to go",
-  "librarian-reroll.hud.paused": "Paused after %s rerolls: %s. Resume in the menu (J)",
+  "librarian-reroll.hud.paused": "Paused after %s rerolls: %s. Resume in the menu (%s)",
   "librarian-reroll.hud.last": "Last: %s",
 
   "librarian-reroll.pause.worn_tool": "axe nearly worn out",
   "librarian-reroll.pause.no_targets": "no targets left",
 
-  "librarian-reroll.bot.started": "Rerolling for %s. Open the menu (J) to stop.",
+  "librarian-reroll.bot.started": "Rerolling for %s. Open the menu (%s) to stop.",
   "librarian-reroll.bot.stopped": "Stopped.",
   "librarian-reroll.bot.found": "Found %s after %s rerolls! Trade with it once to lock it in.",
   "librarian-reroll.bot.no_table": "Can't read this server's enchantments yet.",
@@ -77,7 +77,7 @@
   "librarian-reroll.bot.no_lecterns": "Out of lecterns: keep some in your inventory (and stand close enough to pick the broken one up).",
   "librarian-reroll.bot.no_axe": "No axe in your hotbar: breaking the lectern by hand is slow.",
   "librarian-reroll.bot.worn_tool": "%s has only %s durability left (minToolDurability in config/librarian-reroll.json). Swap or repair it first.",
-  "librarian-reroll.bot.paused_worn_tool": "Paused: %s has only %s durability left. Swap or repair it, then press Resume in the menu (J).",
+  "librarian-reroll.bot.paused_worn_tool": "Paused: %s has only %s durability left. Swap or repair it, then press Resume in the menu (%s).",
   "librarian-reroll.bot.resumed": "Resumed.",
   "librarian-reroll.bot.lost_villager": "Lost track of the villager.",
   "librarian-reroll.bot.too_far": "Too far from the lectern.",
@@ -91,5 +91,5 @@
   "librarian-reroll.bot.cant_break": "Couldn't break the lectern.",
   "librarian-reroll.bot.kept_job": "The villager kept its job for 20 seconds: it may have traded, or found another lectern.",
   "librarian-reroll.bot.no_targets": "Add at least one target in the menu first.",
-  "librarian-reroll.bot.paused_no_targets": "Paused: the target list is empty. Add a target, then press Resume in the menu (J)."
+  "librarian-reroll.bot.paused_no_targets": "Paused: the target list is empty. Add a target, then press Resume in the menu (%s)."
 }

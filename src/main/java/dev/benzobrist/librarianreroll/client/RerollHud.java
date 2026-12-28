@@ -25,7 +25,7 @@ public final class RerollHud {
 		LibrarianSequence.Hit hit = RerollBot.predictedHit();
 		Component progress;
 		if (RerollBot.isPaused()) {
-			progress = Component.translatable("librarian-reroll.hud.paused", RerollBot.rerolls(), RerollBot.pauseReason());
+			progress = Component.translatable("librarian-reroll.hud.paused", RerollBot.rerolls(), RerollBot.pauseReason(), LibrarianRerollClient.menuKey());
 		} else if (hit == null) {
 			progress = Component.translatable("librarian-reroll.hud.progress", RerollBot.rerolls(), RerollBot.targetSummary());
 		} else {

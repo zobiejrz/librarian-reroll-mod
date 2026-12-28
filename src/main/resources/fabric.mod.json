@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"client": [
 			"dev.benzobrist.librarianreroll.client.LibrarianRerollClient"
+		],
+		"zobrist-radial": [
+			"dev.benzobrist.librarianreroll.client.LibrarianRerollClient::openMenu"
 		]
 	},
 	"depends": {
@@ -24,6 +27,14 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"zobrist-radial": "*"
+	},
+	"custom": {
+		"zobrist-radial": {
+			"icon": "minecraft:lectern"
+		}
 	},
 	"mixins": [
 		"librarian-reroll.mixins.json"

@@ -201,7 +201,7 @@ public final class RerollBot {
 		if (bestToolSlot(player.getInventory(), lectern) < 0) {
 			player.sendSystemMessage(prefix().append(Component.translatable("librarian-reroll.bot.no_axe").withStyle(ChatFormatting.YELLOW)));
 		}
-		player.sendSystemMessage(prefix().append(Component.translatable("librarian-reroll.bot.started", targetSummary())));
+		player.sendSystemMessage(prefix().append(Component.translatable("librarian-reroll.bot.started", targetSummary(), LibrarianRerollClient.menuKey())));
 	}
 
 	public static void stop(Minecraft minecraft, @Nullable Component reason) {
@@ -427,7 +427,7 @@ public final class RerollBot {
 		// Read the list now, so targets added or removed during the run count.
 		List<Target> targets = TargetList.get();
 		if (targets.isEmpty()) {
-			pause(minecraft, Component.translatable("librarian-reroll.bot.paused_no_targets"), Component.translatable("librarian-reroll.pause.no_targets"));
+			pause(minecraft, Component.translatable("librarian-reroll.bot.paused_no_targets", LibrarianRerollClient.menuKey()), Component.translatable("librarian-reroll.pause.no_targets"));
 			return;
 		}
 		LibrarianOffer match = null;
@@ -473,7 +473,8 @@ public final class RerollBot {
 			int worn = wornToolSlot(inventory, state);
 			if (worn >= 0) {
 				ItemStack stack = inventory.getItem(worn);
-				pause(minecraft, Component.translatable("librarian-reroll.bot.paused_worn_tool", stack.getHoverName(), durabilityLeft(stack)),
+				pause(minecraft, Component.translatable("librarian-reroll.bot.paused_worn_tool", stack.getHoverName(), durabilityLeft(stack),
+								LibrarianRerollClient.menuKey()),
 						Component.translatable("librarian-reroll.pause.worn_tool"));
 				return;
 			}

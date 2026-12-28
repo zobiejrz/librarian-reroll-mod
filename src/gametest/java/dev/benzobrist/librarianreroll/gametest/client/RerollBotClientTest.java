@@ -1,5 +1,6 @@
 package dev.benzobrist.librarianreroll.gametest.client;
 
+import dev.benzobrist.librarianreroll.client.LibrarianRerollClient;
 import dev.benzobrist.librarianreroll.client.PredictorState;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.benzobrist.librarianreroll.client.RerollBot;
@@ -24,8 +25,11 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerCon
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
@@ -50,6 +54,7 @@ public final class RerollBotClientTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.runOnClient(PredictorState::refreshLive);
 			context.waitFor(client -> PredictorState.tracker().mode() == SequenceTracker.Mode.LIVE && PredictorState.tracker().cursorIndex() >= 0);
+			opensWithMenuKey(context);
 			addsTargetThroughMenu(context);
 			Plan plan = context.computeOnClient(client -> plan(PredictorState.tracker().cursor(), 2));
 			context.runOnClient(client -> TargetList.set(plan.targets()));
@@ -89,6 +94,26 @@ public final class RerollBotClientTest implements FabricClientGameTest {
 			context.waitTicks(5);
 			context.takeScreenshot("librarian_reroll_menu_server");
 			context.setScreen(() -> null);
+		}
+	}
+
+	/** Our own key, or Zobrist Radial's if the test is run with it (J is the default of both), and its name in our texts. */
+	private static void opensWithMenuKey(ClientGameTestContext context) {
+		boolean radial = FabricLoader.getInstance().isModLoaded("zobrist-radial");
+		boolean ownKey = context.computeOnClient(client -> KeyMapping.get("key.librarian-reroll.menu") != null);
+		if (ownKey == radial) {
+			throw new AssertionError("own key registered: " + ownKey + ", Zobrist Radial loaded: " + radial);
+		}
+		context.getInput().pressKey(InputConstants.KEY_J);
+		context.waitTicks(3);
+		if (!context.computeOnClient(client -> client.gui.screen() instanceof LibrarianRerollScreen)) {
+			throw new AssertionError("the menu key didn't open the menu");
+		}
+		context.setScreen(() -> null);
+		context.waitTicks(2);
+		String text = context.computeOnClient(client -> Component.translatable("librarian-reroll.bot.paused_no_targets", LibrarianRerollClient.menuKey()).getString());
+		if (!text.equals("Paused: the target list is empty. Add a target, then press Resume in the menu (J).")) {
+			throw new AssertionError("wrong key in: " + text);
 		}
 	}
 
@@ -204,7 +229,8 @@ public final class RerollBotClientTest implements FabricClientGameTest {
 	private static void pausesOnWornAxe(ClientGameTestContext context, TestServerContext server) {
 		server.runCommand("clear @a");
 		server.runCommand("give @a minecraft:diamond_axe[minecraft:damage=1550]");
-		server.runCommand("give @a minecraft:lectern 64");
+		// Less than a full stack: a broken lectern that doesn't fit would take the slot the fresh axe goes in below.
+		server.runCommand("give @a minecraft:lectern 32");
 		server.runCommand("tp @a 0.5 " + Y + " 0.5 0 58");
 		context.waitTicks(5);
 		// Mending is never under 10 emeralds, so this runs until something else stops it.

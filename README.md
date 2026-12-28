@@ -6,7 +6,7 @@
 
 A client-only Fabric mod for predicting novice Librarian trades, inspired by [villageroll.com](https://villageroll.com).
 
-[![Version](https://img.shields.io/badge/version-1.0.0-orange)](https://github.com/zobiejrz/librarian-reroll-mod/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-orange)](https://github.com/zobiejrz/librarian-reroll-mod/releases)
 [![License](https://img.shields.io/badge/license-Unlicense-blue)](LICENSE)
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green)](https://www.minecraft.net/)
 
@@ -83,7 +83,7 @@ Prices are base prices, before discounts.
 
 | Action | Default key |
 |---|---|
-| Open the Librarian Reroll menu | `J` (rebind under Controls → Librarian Reroll) |
+| Open the Librarian Reroll menu | `J` (rebind under Controls → Librarian Reroll). With Zobrist Radial installed, its key instead |
 | Dropdown: jump to an entry | Type its first letter |
 | Dropdown: move, pick, close | `↑` `↓`, `Enter`, `Esc` |
 | Scroll the target list | Mouse wheel |
